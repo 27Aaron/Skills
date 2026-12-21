@@ -1,19 +1,25 @@
 ---
 name: review
-description: Review a diff or pull request — check out the revision, run the repo's own checks, and report only findings whose mechanism, contract, and impact are all confirmed. Use when asked to review code, a PR, or a diff. Not for writing the PR text (pull-request), commit messages (git-commit), or applying the fixes.
+description: Review a diff or pull request — check out the revision, run the repo's own checks, and report only findings whose mechanism, contract, and impact are all confirmed. Use when asked to review code, a PR, or a diff. Not for writing the PR text (pull-request), commit messages (git-commit), bug diagnosis (diagnose), or applying the fixes.
+argument-hint: "[PR number, URL, or local diff]"
+metadata:
+  author: Aaron
+  version: "2.0.0"
 ---
 
 # Review
 
 Review the change. Don't edit the code, don't merge, and don't commit a write-up unless asked. "Review this" is not permission to comment, approve, or push. The published review states the technical problem only — not how you reviewed it.
 
+Formatting and publishing rules are mechanical — follow them literally. Lenses and blind spots are search directions, not checklists — reason from the code.
+
 ## References
 
 | Need | File |
 | --- | --- |
 | Verdict lines, body templates, line-comment shape, saved document, user briefing | [comment-format.md](references/comment-format.md) |
-| Freeze block, discovery and claim handoffs, settling rules | [settlement.md](references/settlement.md) |
-| Blind-spot map with cases, review heuristics | [blind-spots.md](references/blind-spots.md) |
+| Freeze block, discovery and claim handoffs, evidence tiers, settling rules | [settlement.md](references/settlement.md) |
+| Blind-spot map with cases, verification & test heuristics | [blind-spots.md](references/blind-spots.md) |
 
 ## Target
 
@@ -46,7 +52,9 @@ Run the repo's own check before calling behavior verified. Read the current CI w
 
 Fold the locally reproducible checks into one run. Don't quietly drop a step that needs a container, a privilege, a service, or another OS — mark `not-run: <step + why>`. Record the command, the exit code, the failure summary, and the CI steps you didn't run. A green subset is not "CI passed". Tests and types beat a model judging its own claim.
 
-A suspicious behavior gets a minimal test that can fail — testing behavior, not implementation; a stub that doesn't mirror the real semantics hides the bug it should catch. A performance finding carries a measured cost under a comparable load; an estimate, a hunch, or a plan shape is not the number.
+**Green only proves the fixture's configuration.** Compare test fixtures against production defaults across concrete axes — limits/MTU, stack/implementation choice, feature flags, timeouts, buffer sizes, routing/network mode, and dependency versions. Any uncovered production-default axis is an explicit gap, not verified.
+
+A suspicious behavior or bug fix gets a minimal test that fails on the broken code along the broken axis (while control cases stay green), asserting the external invariant or emitted wire/call output rather than internals; mocks and stubs must encode real refusal/cancellation/permission constraints (both allow and deny paths), not always succeed. A performance finding carries a measured cost under a comparable load; an estimate, a hunch, or a plan shape is not the number. For a mechanical rename or path migration that claims behavior is unchanged, normalize via the inverse transform and diff line-by-line to catch string, doc, or config drift tests miss.
 
 ## Lenses
 
@@ -54,12 +62,12 @@ Search lenses, not a scorecard. Don't produce a finding per row. Comment placeme
 
 | Lens | Look for | Where |
 | --- | --- | --- |
-| Security | Secrets, injection, missing auth, SSRF, a privilege boundary that moved | Line |
-| Correctness | Wrong result, boundaries, null, races, error propagation, resource lifetime | Line |
+| Security | Secrets, injection, missing auth, SSRF, moved privilege boundary, unbounded blocklists where structural closure is needed | Line |
+| Correctness | Wrong result, boundaries, null, races, error propagation, resource lifetime, unvalidated side-effect target/scope | Line |
 | Performance | N+1, I/O in a loop, needless copies, leaks, lock scope — only with a real cost | Line |
-| Maintainability | Complexity, duplication that changes together, a break with that file's baseline | File |
-| Tests | New behavior with nothing that can fail; mocks that don't match real semantics | File |
-| Architecture | Module boundary, dependency direction, consistency with a documented decision, whether the system gets more consistent or more split | PR |
+| Maintainability | Complexity, duplication that changes together, derived limits hardcoded as constants, break with the file's baseline | File |
+| Tests | Behavior with nothing that can fail, always-succeeding stubs, uncovered prod-default axes, or AI bulk-test bloat (duplicate/padded/exploratory files) | File |
+| Architecture | Module boundary, dependency direction, consistency with documented decisions, whether the system gets more consistent or more split | PR |
 | Docs | Public API, changelog, README, or an ADR only when this change needs one | PR |
 
 A framework is a tool, not the goal. It can remove accidental complexity; it cannot remove complexity that belongs to the problem. Read the domain before deciding a change is "just CRUD". Then ask: is the framework's premise (scale, churn, team, domain) met here, and does what it removes beat what it adds?
@@ -70,16 +78,18 @@ Style disagreements (names, patterns) are minor or nit unless they break a docum
 
 A local tool, prototype, or personal script does not owe production retries, idempotency, or fault tolerance. Read the project's own quality bar before calling missing defense a defect. Don't treat extra defense as rigor either.
 
-A port that claims to match another implementation must also be checked against the protocol's own implementation. A faithful port can port the reference's bug. Call a lazy handshake a deadlock only when all four hold: the request waits until the write path, the read path doesn't drive the request, the relay polls write only when the client already has data, and there is no idle timeout.
+A port claiming to match another implementation must also be checked against the official protocol or spec — a faithful port can port the reference's bug. When a PR edits a canonical doc, schema, or config that has a rendered copy or runtime snapshot, verify which copy is actually consumed. When a semantic fix merely wraps or mirrors the buggy expression, check whether the original order of operations is itself part of the bug — anchor semantic fixes on the spec, reference implementation, or wire measurement, not the broken code.
 
 ## Evidence
 
 Before a severity, when the claim depends on a library, framework, parser, protocol, or language rule — or on whether a real behavior breaks a contract:
 
-1. Look it up. Version-matched official docs, then the contract in source (`file:line`: migrations, types, not the surface of the diff), then behavior an existing test already locks.
+1. Look it up. Version-matched official docs or spec, then the contract in source (`file:line`: migrations, types, not the surface of the diff), then behavior an existing test already locks. For peer-visible or wire-boundary numbers (MTU, MSS, headers, framing), the external spec or reference implementation is authority — a self-consistent local comment is a hypothesis, not a spec.
 2. Cite the URL and the sentence, or `file:line`.
 3. Unconfirmed: not blocking or major. No counterevidence yet: a question for the author. Counterevidence: withdraw it.
 4. One empty search is not proof of absence. Search again by another path or tool.
+
+**Symmetric bar and discrimination:** defending inaction ("unreachable in practice", "matches Linux/upstream") requires the same cited `file:line` or spec evidence as claiming a bug — an uncited `"matches X"` is `unknown`. Facts shared by both failing and working paths are non-discriminating and prove nothing. In PRs citing benchmarks or reports, separate measurement data from self-serving attribution claims.
 
 Keep three layers apart. A run proves only the first.
 
@@ -116,6 +126,11 @@ Directions, not a list to finish. Cases and countermeasures: [blind-spots.md](re
 | Language | "Extract a helper" ignores static dispatch, ownership, or aliasing |
 | Confidence | "Verified" or "this correctly fixes X" with no tool output |
 | Breadth | You covered the visible surface and not the semantic one |
+| Config-axis gap | Fixture passes on safe defaults while production defaults diverge (MTU, flags, timeouts, versions) |
+| Self-consistent comment | Local comment encodes buggy behavior as intent; external spec or wire authority went unchecked |
+| Unconsumed copy | Canonical doc/schema/config edited while runtime consumes a separate snapshot or generated copy |
+| Defect-shaped fix | Semantic fix wraps or mirrors the broken expression instead of anchoring on the spec's operation order |
+| Unbounded blocklist | Guard enumerates an infinite failure surface instead of using structural closure |
 | Cargo-cult | A best practice whose premise isn't met |
 | Undocumented departure | A break with the surrounding design, with no trace, sold as an architecture decision |
 | Essential vs accidental | Accidental complexity treated as inherent, or domain complexity dismissed because the code looks like CRUD |
@@ -131,7 +146,7 @@ Do this only when one of these is true: the user named simplicity, duplication, 
 
 Don't do it for formatting, generated files, or vendored trees. Don't do it for a single-module edit with no cross-module semantic change, or for a naming preference, unless the user named the principle. Record why it did or didn't run. Not running is not a pass or a fail.
 
-One pass, not one pass per principle. It sees the worktree, the diff range, the language, and entry symbols — not the draft, prior comments, the known list, or your reasoning. If you can't keep that separate, the pass didn't happen; don't backfill it with five ordinary reads. The handoff template is in [settlement.md](references/settlement.md).
+One pass, not one pass per principle. Freeze your own candidate list before the observer returns so independent findings stay distinguishable. It sees the worktree, the diff range, the language, and entry symbols — not the draft, prior comments, the known list, transcript files, or your reasoning. If you can't keep that separate, the pass didn't happen; don't backfill it with five ordinary reads. The handoff template is in [settlement.md](references/settlement.md).
 
 Language idiom, the project contract, and the security boundary outrank a cross-language principle. Don't use simplicity to weaken validation, error handling, or real domain complexity. Duplication is not a finding until the copies change for the same reason. A coupling finding needs the premise and a checkable effect. A principle name, a long call chain, or "it looks awkward" is not a finding. Thin evidence is a question, not a padded finding. Re-read every candidate in the source before it becomes a finding. Don't publish the pass itself.
 
@@ -139,13 +154,15 @@ Language idiom, the project contract, and the security boundary outrank a cross-
 
 The check above covers behavior it actually ran. A second look covers a gap that would change the conclusion. They don't stand in for each other. Headcount is not verification. Wanting to approve does not by itself require another reader. An unfinished check is not waived because an earlier reader already returned.
 
-Pick the gap: implementation and language semantics, or runtime behavior, boundaries, and whether the tests are real. Don't preset two roles or a vote. The claim handoff and freeze block are in [settlement.md](references/settlement.md).
+**Out-of-band landing:** a second reader agreeing inside the transcript is an in-band judge, not verification. Every load-bearing claim must point to a signal outside the transcript (command and exit code, emitted bytes, compiler/test output, world state) captured **after** the artifact's last edit — stale pre-edit checks are partial, not validated. Check for `scope_drift` (edits beyond the stated goal/contract) and `claim_overreach` (verdict stronger than the evidence). Evidence tiers and handoffs: [settlement.md](references/settlement.md).
+
+Pick the gap: implementation and language semantics, or runtime behavior, boundaries, and whether the tests are real. Don't preset two roles or a vote. Never mix `perspective-discovery` and `claim-verification` inputs or outputs in one observer.
 
 Settle within a layer. A rebuttal from the code or the docs is not outvoted. An unknown that affects what this change promises: get the evidence or narrow the claim. Don't ship a major while any layer is disputed or unknown.
 
 Approve only when this revision meets the review's goal and the applicable constraints, with no unresolved blocking or major. Closed old findings, green tests, and a finished agent are each not sufficient. The must-fix items in the body match the verdict line.
 
-If the revision or the contract changes mid-review, re-check only the part that change invalidates. A cross-family read counts only when the request actually went to another family, not because a tool was named that way.
+If the revision or the contract changes mid-review, re-check only the part that change invalidates. A cross-family read counts only when the request actually went to another family, not because a tool was named that way. If substantive uncertainty remains when you stop, state one line in your user briefing: `"Fails if <X> holds; <Y> was not verified."`
 
 ## Severity
 
@@ -174,7 +191,7 @@ Line comments: at most 20, the ones that matter. Several minors in one file beco
 
 Exact templates — both index tiers, the inline shape, the saved document, the briefing table: [comment-format.md](references/comment-format.md).
 
-To the user, also give the count by lens and the merge suggestion: approve when both counts are zero; request changes when either is not; comment when only minor or nit remains and they didn't ask to approve. If you posted, give the URL.
+To the user, also give the count by lens, any residual-uncertainty line, and the merge suggestion: approve when both counts are zero; request changes when either is not; comment when only minor or nit remains and they didn't ask to approve. If you posted, give the URL.
 
 ## Publish
 

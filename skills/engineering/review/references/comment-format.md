@@ -110,6 +110,8 @@ Merge suggestion:
 - [REQUEST_CHANGES]: blocking or major present (list them)
 - [COMMENT]: only minor or nit, approval not requested
 
+Residual uncertainty (only if any remains): Fails if <X> holds; <Y> was not verified.
+
 Posted to: https://github.com/<owner>/<repo>/pull/<N>
 ```
 
