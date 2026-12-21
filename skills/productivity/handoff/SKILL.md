@@ -29,7 +29,7 @@ Include these sections (keep each tight — a small fraction of the conversation
 4. **Verified vs unverified** — separate verified facts (with command/evidence) from assumptions or open questions. Never present an unverified assumption ("X isn't built", "Y is done") as a settled fact.
 5. **Artifacts & pointers** — reference specs, plans, ADRs, issues, PRs, commits, and diffs by **path or URL only**; never copy their contents into the handoff. Flag any referenced artifact that also lives in a temporary directory.
 6. **Immediate next steps** — ordered, concrete actions the next agent can execute immediately.
-7. **Suggested skills** — name only the genuinely relevant skills the next agent should call the Skill tool for.
+7. **Suggested skills** — name only the genuinely relevant skills for the next session: list model-invocable skills the next agent can call via the Skill tool (e.g., `codebase-design`, `domain-modeling`, `prototype`, `postgres-engineering`, `rest-api-design`), and note any user-invoked workflows (`disable-model-invocation: true`, e.g., `/tdd`, `/review`, `/diagnose`, `/to-spec`, `/to-tickets`) for the user to trigger.
 
 ## Redaction
 

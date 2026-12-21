@@ -18,7 +18,7 @@ Turn the current conversation context and codebase understanding into a **spec**
 
 1. **Gather context and explore the repo.** If the user passed a reference (a file path, issue number, or URL), fetch and read its full body and comments first. Explore the codebase if you haven't already. Read `GLOSSARY.md` / `GLOSSARY-MAP.md` and any ADRs in the area (e.g., `docs/adr/` or the repo's existing ADR directory); use the project's domain vocabulary throughout and cite respected ADR IDs rather than re-litigating them.
 
-2. **Sketch testing seams and confirm destination.** Identify the **seams** (module interfaces / boundaries) at which the feature will be tested, and how cross-seam dependencies will be handled (`in-process`, `local-substitutable`, `ports & adapters`, or `mock` per `codebase-design`). Prefer existing seams over new ones, pick the highest seam possible, and keep the seam count minimal — the ideal number is one.
+2. **Sketch testing seams and confirm destination.** Identify the **seams** (module interfaces / ports) at which the feature will be tested, and how cross-seam dependencies will be handled (`in-process`, `local-substitutable`, `ports & adapters`, or `mock` per `codebase-design`). Prefer existing seams over new ones, pick the highest seam possible, and keep the seam count minimal — the ideal number is one.
 
    Check with the user that:
    - These testing seams match their expectations, and

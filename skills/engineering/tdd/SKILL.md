@@ -26,7 +26,7 @@ A **seam** is the public boundary where you observe behavior without reaching in
 
 - **New features or multi-slice work:** before writing any test, list the proposed seams — each with a one-line note on what it catches and what it misses — and confirm them with the user. Focus testing effort on critical paths and complex logic rather than every edge case.
 - **Focused bug fixes:** prefer the narrowest existing unit, component, or integration test seam already used for that code path. Only stop to confirm when the right seam is unclear, expensive, or requires introducing a new boundary.
-- **Interface shape in question?** Consult the `codebase-design` skill (via your Skill tool, or by reading `codebase-design/SKILL.md` and `codebase-design/DEEPENING.md`) for the shared vocabulary (**module**, **interface**, **port**, **depth**, **seam**, **adapter**, **leverage**, **locality**) and dependency categories. Treat it as a reference, not a separate session.
+- **Interface shape in question?** Call the Skill tool with `"codebase-design"` (and read its `DEEPENING.md` reference) for the shared vocabulary (**module**, **interface**, **port**, **depth**, **seam**, **adapter**, **leverage**, **locality**) and dependency categories. Treat it as a reference, not a separate session.
 
 ## The loop
 

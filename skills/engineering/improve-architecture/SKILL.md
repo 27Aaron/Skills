@@ -14,7 +14,7 @@ Surface architectural friction and propose **deepening opportunities**: refactor
 
 This workflow is _informed_ by the project's domain model and built on a shared design vocabulary:
 
-- Load the `codebase-design` skill (via your Skill tool, or by reading `codebase-design/SKILL.md` and `codebase-design/DEEPENING.md`) for the architecture vocabulary (**module**, **interface**, **port**, **implementation**, **depth**, **deep**, **shallow**, **seam**, **adapter**, **leverage**, **locality**), dependency categories (`in-process`, `local-substitutable`, `ports & adapters`, `mock`), and principles (the deletion test, "the interface is the test surface", "one adapter = hypothetical seam, two = real"). Use these terms exactly in every suggestion, and don't drift into "component," "service," "API," or "boundary."
+- Call the Skill tool with `"codebase-design"` (and read its `DEEPENING.md` reference) for the architecture vocabulary (**module**, **interface**, **port**, **implementation**, **depth**, **deep**, **shallow**, **seam**, **adapter**, **leverage**, **locality**), dependency categories (`in-process`, `local-substitutable`, `ports & adapters`, `mock`), and principles (the deletion test, "the interface is the test surface", "one adapter = hypothetical seam, two = real"). Use these terms exactly in every suggestion, and don't drift into "component," "service," "API," or "boundary."
 - The domain language in `GLOSSARY.md` (or contexts listed in `GLOSSARY-MAP.md`) gives names to good seams; ADRs in `docs/adr/` (or the repo's existing ADR directory) record decisions this workflow should not re-litigate.
 
 ## Process
@@ -73,7 +73,7 @@ Do **not** propose interfaces or edit production code yet. After presenting the 
 
 ### 3. Grilling loop
 
-Once the user picks a candidate, load the `grilling` and `domain-modeling` skills (via your Skill tool, or by reading `grilling/SKILL.md` and `domain-modeling/SKILL.md`). Walk the decision tree with them in frontier rounds (look up codebase facts yourself; put design decisions to the user): constraints, dependencies, the shape of the deepened module, what sits behind the seam, and which tests move to the new interface vs get deleted.
+Once the user picks a candidate, call the Skill tool twice, for `"grilling"` and `"domain-modeling"`. Walk the decision tree with them in frontier rounds (look up codebase facts yourself; put design decisions to the user): constraints, dependencies, the shape of the deepened module, what sits behind the seam, and which tests move to the new interface vs get deleted.
 
 Side effects happen inline as decisions crystallize:
 

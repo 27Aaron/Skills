@@ -27,7 +27,7 @@ npx skills add 27Aaron/Skills
 | 分类 | 内容 |
 | --- | --- |
 | [`skills/planning/`](skills/planning/README.zh-CN.md) | 设计访谈、原型验证、需求规格、纵向拆解工单、Issue 分流 |
-| [`skills/engineering/`](skills/engineering/README.zh-CN.md) | 排错诊断、架构重构、PostgreSQL、REST API、代码审查、TDD |
+| [`skills/engineering/`](skills/engineering/README.zh-CN.md) | 排错诊断、架构重构、领域建模、PostgreSQL、REST API、代码审查、TDD |
 | [`skills/release/`](skills/release/README.zh-CN.md) | Conventional Commits、Pull Request、Keep a Changelog、语义化版本 |
 | [`skills/productivity/`](skills/productivity/README.zh-CN.md) | 会话交接、多轮教学、写作反模式 |
 

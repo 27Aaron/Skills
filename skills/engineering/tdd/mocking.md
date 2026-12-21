@@ -7,7 +7,7 @@ Match the mocking strategy to the dependency category from [../codebase-design/D
 | **In-process** | Pure logic, in-memory state, internal modules | **Do not mock.** Test directly through the module's interface. |
 | **Local-substitutable** | Postgres (PGLite / test DB), filesystem (temp dir) | **Prefer a real local stand-in** over mocks so query/IO semantics stay real. |
 | **Remote but owned (Ports & Adapters)** | Internal microservices, queues, internal APIs | Define a port at the seam; inject an **in-memory adapter** in tests and HTTP/gRPC in prod. |
-| **True external (Mock)** | Stripe, Twilio, third-party SaaS APIs, system clock/RNG | Inject the boundary dependency and **mock at the boundary only**. |
+| **True external (Mock)** | Stripe, Twilio, third-party SaaS APIs, system clock/RNG | Inject the external dependency through a port and **mock at the seam only**. |
 
 Never mock your own internal collaborators, helper classes, or anything you control in-process.
 
@@ -21,7 +21,7 @@ A mock that invents responses or always succeeds creates false confidence. Keep 
 
 ## Designing for mockability
 
-At true external boundaries, design interfaces that are easy to substitute:
+At true external seams, design interfaces that are easy to substitute:
 
 ### 1. Accept dependencies via dependency injection
 
@@ -59,7 +59,7 @@ const api = {
 };
 ```
 
-SDK-style boundary interfaces give you:
+SDK-style seam interfaces give you:
 
 - One specific response/error shape per operation
 - No branching logic hidden in test setup
