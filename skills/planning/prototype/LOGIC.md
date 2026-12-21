@@ -21,7 +21,7 @@ Before writing code, write down what state model and what question you're protot
 
 ### 2. Isolate the logic in a portable module
 
-Put the actual logic (the bit that's answering the question) in a single `<script>` block written as a small, pure module that could be lifted out and dropped into the real codebase later. The page around it is throwaway; this module isn't.
+Put the actual logic (the bit that's answering the question) in its own clearly fenced `<script>` block written as a small, pure module that could be lifted out and dropped into the real codebase later. The page around it is throwaway; this module isn't.
 
 The right shape depends on the question:
 
@@ -34,15 +34,17 @@ Pick whichever shape best fits the question being asked, *not* whichever is easi
 
 ### 3. Build the shareable HTML file
 
-One file, plain HTML/CSS/JS: no framework, no bundler, no server, everything inline so it opens by double-click and survives being emailed around. Anyone should be able to run it by opening it.
+Name the file `<topic>.prototype.html` (placed next to the module it's prototyping, or in the OS temp dir / workspace root if there is no repo).
 
-Write it for a non-developer. Every label is in **domain language**, not code: buttons and state read like the business, not the reducer. Explain in plain words what's happening.
+One file, plain HTML/CSS/JS: no framework, no bundler, no server, no external CDN dependencies, everything inline so it opens by double-click (`file://`) and survives being emailed around. Use a regular inline `<script>` — never `<script type="module">` with local imports, which fail under `file://` CORS — and render dynamic text via `textContent` / DOM APIs rather than unescaped `innerHTML`.
+
+Write it for a non-developer. Every label is in **domain language**, not code (following `GLOSSARY.md` / `GLOSSARY-MAP.md` if the repo has one): buttons and state read like the business, not the reducer. Explain in plain words what's happening.
 
 Lay it out with a clean hierarchy, top to bottom:
 
 1. **Title and one-line explanation** of what this demo lets you explore (the question from step 1).
-2. **Current state**: the full relevant state, rendered as a readable panel (labelled fields, not a raw JSON dump), re-rendered after every click so the change is visible. Where it helps a non-developer follow, call out what just changed.
-3. **Free-play buttons**: one button per action, always available, so anyone can poke at the model in any order. Each click dispatches its action and re-renders the state.
+2. **Current state**: the full relevant state, rendered as a readable panel (labelled fields, not a raw JSON dump), re-rendered after every click so the change is visible. Call out what just changed, and surface **last action feedback** clearly — especially when an action is rejected/illegal (show *why* in plain domain terms instead of silently doing nothing).
+3. **Free-play buttons + Reset**: one button per action, always available, plus a **Reset** button back to initial state, so anyone can poke at the model in any order. Include a compact **action log** showing recent steps and outcomes so a non-developer can trace how they reached the current state.
 4. **Guided walkthroughs**: a set of **scenarios**, one per tab. Each tab holds a short plain-language description of the scenario (the situation it sets up and what to watch for) and underneath it, the ordered **buttons to press** for that scenario. Each step is a real button: clicking it performs that action and moves to the next step. Starting a walkthrough resets to a known initial state so the scenario runs the same way every time.
 
 Choose scenarios that demonstrate the awkward cases, the ones hard to reason about on paper: the happy path, a tricky edge case, an attempt at something that should be illegal.
@@ -51,11 +53,11 @@ Keep it beautiful but restrained: clean typography, generous spacing, one accent
 
 ### 4. Hand it over
 
-Send them the file, or open it for them. They'll click through the walkthroughs and free-play whenever they get to it; the interesting moments are when they say "wait, that shouldn't be possible" or "huh, I assumed X would be different"; those are the bugs in the _idea_, which is the whole point. If they want new actions or a new scenario, add them. Prototypes evolve.
+Attempt to open the HTML file in the user's local browser (`open <path>` on macOS, `xdg-open <path>` on Linux, `start <path>` on Windows; ignore open errors in headless/SSH environments) and always print its **absolute file path**. They'll click through the walkthroughs and free-play whenever they get to it; the interesting moments are when they say "wait, that shouldn't be possible" or "huh, I assumed X would be different"; those are the bugs in the _idea_, which is the whole point. If they want new actions or a new scenario, add them. Prototypes evolve.
 
 ### 5. Capture the answer and the prototype
 
-Once the prototype has answered its question, capture the answer, then capture the prototype the way the [SKILL](SKILL.md) describes. The logic-specific mapping: the validated reducer / machine / function set lifts into the real module (the decision, absorbed); the HTML shell rides along to the throwaway branch that keeps the prototype as a primary source, and being one self-contained file, it stays trivially re-runnable there.
+Once the prototype has answered its question, capture the answer, then capture the prototype the way [SKILL.md](SKILL.md) describes. The logic-specific mapping: lift the validated reducer / machine / function set into the real module — hardening it with proper types, error handling, and tests as part of real integration — while the HTML shell rides along to the `prototype/<name>` throwaway branch as a trivially re-runnable primary source.
 
 ## Anti-patterns
 

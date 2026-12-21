@@ -25,7 +25,7 @@ If the prototype is for something that doesn't yet have a page but *would natura
 
 Only use this when the thing being prototyped genuinely has no existing page to live inside (e.g. an entirely new top-level surface, or a flow that can't be embedded anywhere sensible).
 
-Create a **throwaway route** following whatever routing convention the project already uses. Don't invent a new top-level structure. Name it so it's obviously a prototype (e.g. include the word `prototype` in the path or filename). Same `?variant=` pattern.
+Create a **throwaway route** following whatever routing convention the project already uses. Don't invent a new top-level structure. Name it so it's obviously a prototype (e.g. include the word `prototype` in the path or filename). Same `?variant=` pattern. (If the project has no web app or dev server yet, build a single self-contained `<topic>.prototype.html` file with the same `?variant=` switcher and floating bottom bar so it opens by double-click with zero setup.)
 
 Before committing to sub-shape B, sanity-check: is there really no existing page this could be embedded in? An empty route hides design problems that a populated one would expose.
 
@@ -47,7 +47,7 @@ This works whether the user is here to push back or not.
 
 Draft each variant. Hold each one to:
 
-- The page's purpose and the data it has access to.
+- The page's purpose and the data it has access to (use realistic data density and edge-case lengths — long titles, empty/dense states — rather than three identical short placeholders).
 - The project's component library / styling system (TailwindCSS, shadcn, MUI, plain CSS, whatever).
 - A clear exported component name, e.g. `VariantA`, `VariantB`, `VariantC`.
 
@@ -55,24 +55,26 @@ Variants must be **structurally different**: different layout, different informa
 
 ### 3. Wire them together
 
-Create a single switcher component on the route:
+Create a single switcher wrapper on the route, validating `?variant=` against the known list so typos or stale links fall back cleanly to the first variant instead of rendering blank:
 
 ```tsx
 // pseudo-code, adapt to the project's framework
-const variant = searchParams.get('variant') ?? 'A';
+const VARIANTS = ['A', 'B', 'C'] as const;
+const raw = searchParams.get('variant');
+const variant = VARIANTS.includes(raw as (typeof VARIANTS)[number]) ? raw! : 'A';
 return (
   <>
     {variant === 'A' && <VariantA {...data} />}
     {variant === 'B' && <VariantB {...data} />}
     {variant === 'C' && <VariantC {...data} />}
-    <PrototypeSwitcher variants={['A','B','C']} current={variant} />
+    <PrototypeSwitcher variants={VARIANTS} current={variant} />
   </>
 );
 ```
 
-For sub-shape A (existing page): keep all the existing data fetching above the switcher; only the rendered subtree changes per variant.
+For sub-shape A (existing page): keep all the existing data fetching above the switcher; only the rendered subtree changes per variant. Gate both variant overrides and the switcher behind a dev-only check (matching the project's convention, e.g. `import.meta.env.DEV` or `process.env.NODE_ENV !== 'production'`) so a stray merge cannot expose throwaway variants to production users.
 
-For sub-shape B (new page): the throwaway route under `/prototype/<name>` mounts the same switcher.
+For sub-shape B (new page): the throwaway route (e.g. `/prototype/<name>`, following the project's routing convention) mounts the same switcher.
 
 ### 4. Build the floating switcher
 
@@ -84,20 +86,20 @@ A small fixed-position bar at the bottom-centre of the screen with three pieces:
 
 Behaviour:
 
-- Clicking an arrow updates the URL search param (use the framework's router, e.g. `router.replace` on Next, `navigate` on React Router, etc) so the variant is shareable and reload-stable.
-- Keyboard: `←` and `→` arrow keys also cycle. Don't intercept arrow keys when an `<input>`, `<textarea>`, or `[contenteditable]` is focused.
+- Clicking an arrow updates **only** the `variant` search param while preserving existing query parameters (e.g. copy `new URLSearchParams(searchParams)` and call `.set('variant', next)`, then `router.replace` / `navigate`) so the variant is shareable, reload-stable, and doesn't clobber host-page params.
+- Keyboard: `←` and `→` arrow keys also cycle. Ignore events when `metaKey`/`ctrlKey`/`altKey` is held (don't hijack browser back/forward) or when an `<input>`, `<textarea>`, `<select>`, or `[contenteditable]` is focused.
 - Visually distinct from the page (e.g. high-contrast pill, subtle shadow) so it's obviously not part of the design being evaluated.
-- Hidden in production builds: gate on `process.env.NODE_ENV !== 'production'` or an equivalent check, so a stray prototype merge can't ship the bar to users.
+- Hidden in production builds using the project's dev-mode check (`import.meta.env.DEV`, `process.env.NODE_ENV !== 'production'`, etc.).
 
 Put the switcher in a single shared component so both sub-shapes can reuse it. Locate it wherever shared UI lives in the project.
 
 ### 5. Hand it over
 
-Surface the URL (and the `?variant=` keys). The user will flip through whenever they get to it. The interesting feedback is usually **"I want the header from B with the sidebar from C"**, which is the actual design they want.
+Print the single start command (if the dev server isn't already running) and surface the concrete URL(s) with `?variant=` keys. The user will flip through whenever they get to it. The interesting feedback is usually **"I want the header from B with the sidebar from C"**, which is the actual design they want.
 
 ### 6. Capture the answer and clean up
 
-Once a variant has won, capture the answer (which variant and why), then capture the prototype the way the [SKILL](SKILL.md) describes. Fold the winner into the real code and move the rest onto the throwaway branch, not into main:
+Once a variant has won, capture the answer (which variant and why), then capture the prototype the way [SKILL.md](SKILL.md) describes. Fold the winner into the real code and move the rest onto the `prototype/<name>` throwaway branch, not into `main`:
 
 - **Sub-shape A**: fold the winner into the existing page; drop the losing variants and the switcher from main.
 - **Sub-shape B**: promote the winning variant to a real route; drop the throwaway route and the switcher from main.
