@@ -13,4 +13,4 @@ Skills for debugging, architecture refactors, database and API design, code revi
 | [`postgres-engineering`](postgres-engineering/) | PostgreSQL schemas, SQL, indexes, migrations, RLS, transactions, and query/lock/vacuum diagnosis |
 | [`rest-api-design`](rest-api-design/) | REST API contracts: resources, HTTP semantics, errors, pagination, auth, idempotency, rate limits, versioning |
 | [`review`](review/) | Evidence-gated code, diff, and pull request review |
-| [`tdd`](tdd/) | Red-green-refactor test-driven development, test seams, anti-patterns, and mocking |
+| [`tdd`](tdd/) | Test-driven development for features and bug fixes: vertical slices, test seams, anti-patterns, mocking, and pragmatic fallbacks |
