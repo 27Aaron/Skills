@@ -1,9 +1,10 @@
 ---
 name: rest-api-design
 description: Design, review, or implement REST API contracts — resources, HTTP methods and status codes, errors, pagination, filtering, auth, idempotency, rate limits, and versioning. Not for GraphQL, gRPC, or just calling an existing API.
+argument-hint: "[endpoint, resource, contract, or API review]"
 metadata:
   author: Aaron
-  version: "2.0.0"
+  version: "2.1.0"
 ---
 
 # REST API Design
@@ -52,8 +53,9 @@ Return the real outcome; never wrap errors in `200`.
 | --- | --- |
 | `200` | Success with body (including an empty list) |
 | `201` | Created; include `Location` |
-| `202` | Accepted for async processing; provide a status URL |
+| `202` | Accepted for async processing; return status URL (`Location`) and optional `Retry-After` |
 | `204` | Success, no body |
+| `304` | Not modified (conditional `GET` with `If-None-Match`) |
 | `400` | Malformed request |
 | `401` | Missing or invalid credentials; include `WWW-Authenticate` |
 | `403` | Authenticated but not allowed (or `404` to hide existence) |
@@ -63,6 +65,7 @@ Return the real outcome; never wrap errors in `200`.
 | `412` | Precondition (`If-Match`) failed |
 | `413` / `415` | Payload too large / unsupported media type |
 | `422` | Well-formed but semantically invalid |
+| `428` | Precondition required (missing required `If-Match`) |
 | `429` | Rate limited; include `Retry-After` |
 | `500` | Unexpected server error |
 | `502` / `503` / `504` | Bad upstream / unavailable / upstream timeout |
@@ -91,10 +94,11 @@ Reuse the existing error format. For new projects, use Problem Details (`applica
 ```
 
 - Clients branch on `type` or a stable `code`, never on message text.
+- Set `Content-Type: application/problem+json`. Keep `title` stable per `type` and put safe, occurrence-specific context in `detail`.
 - `status` must match the HTTP status.
 - Point validation errors at fields.
 - For 5xx errors, return only safe info and a request ID — no stack traces, SQL, or secrets.
-- Malformed JSON must return `400`, not fall through to `500`.
+- Validate `Content-Type` on requests with a body (`415`), cap request body size (`413`), and return `400` on malformed JSON — never fall through to `500`.
 
 ## Pagination
 
@@ -112,7 +116,7 @@ ORDER BY created_at DESC, id DESC
 LIMIT $4                            -- page size + 1
 ```
 
-Back it with an index on the filter and sort columns, here `(tenant_id, created_at DESC, id DESC)`.
+Back it with an index on the filter and sort columns, here `(tenant_id, created_at DESC, id DESC)`. Tuple comparison applies only to non-null, same-direction sort keys; expand mixed sort directions into an `OR` condition.
 
 ## Filtering, sorting, fields
 
@@ -129,18 +133,20 @@ Back it with an index on the filter and sort columns, here `(tenant_id, created_
 - Allowlist filter fields, operators, and sort keys; always bind values as parameters, never concatenate them into SQL.
 - `fields` / `include` must not bypass field or relation permissions; cap expansion depth.
 
-## Auth
+## Auth and caching
 
 - Keep the existing scheme. Send tokens in `Authorization: Bearer`, never in URLs.
+- If using browser cookies for auth, set `HttpOnly`, `Secure`, and `SameSite`, enforce CSRF protection on state-changing methods, and never reflect arbitrary `Origin` with `Access-Control-Allow-Credentials: true`.
 - Check object-level and tenant access on every request — including lists, bulk operations, and nested resources. An unguessable ID is not authorization.
+- Set `Cache-Control: private, no-store` on authenticated or sensitive responses (or `private` with `Vary: Authorization` if client caching is intended) so shared proxies and CDNs never leak tenant data. For public cacheable `GET`s, pair `Cache-Control` with `ETag` and `If-None-Match` (`304`).
 
 ## Idempotency and concurrency
 
 - For costly non-idempotent operations (payments, orders), accept an `Idempotency-Key`:
   - Scope it per caller and operation, store a fingerprint of the request, and set an expiry.
-  - Replay the stored result for the same key and payload; reject the same key with a different payload.
-  - Dedupe concurrent duplicates atomically.
-- To prevent lost updates, use `ETag` + `If-Match` and check the version atomically in the write; return `412` on mismatch.
+  - Replay the stored result for the same key and payload; return `422` when the same key is reused with a different payload.
+  - Dedupe concurrent in-flight duplicates atomically (return `409 Conflict` while the first request is still running). Don't permanently cache transient `5xx` failures under the key.
+- To prevent lost updates, use **strong** `ETag`s with `If-Match` (weak `W/` ETags never match under RFC 9110 strong comparison) and check the version atomically in the write; return `412` on mismatch, and `428` when `If-Match` is required but omitted.
 - Retry only idempotent requests or ones known not to have executed, with capped exponential backoff and jitter, honoring `Retry-After`.
 
 ## Rate limiting
@@ -161,9 +167,9 @@ Back it with an index on the filter and sort columns, here `(tenant_id, created_
 Test what changed:
 
 - Happy path, empty results, and not-found; check status code, headers, and body against the contract.
-- Malformed JSON, boundary values, read-only fields, and unauthenticated, forbidden, or cross-tenant requests.
+- Malformed JSON (`400`), wrong `Content-Type` (`415`), boundary values, read-only fields, and unauthenticated, forbidden, or cross-tenant requests (plus `Cache-Control` on authenticated responses).
 - Pagination edges, duplicate sort values, and invalid cursors.
-- Duplicate or concurrent requests, conflicts, and rate limits.
+- Duplicate or concurrent `Idempotency-Key` requests (`409` in-flight, `422` payload mismatch), precondition checks (`412`/`428`), and rate limits (`429`).
 - OpenAPI spec and examples match the implementation.
 
 Report what was actually run; mark anything not run.
