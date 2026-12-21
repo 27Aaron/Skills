@@ -7,5 +7,5 @@
 | Skill | 说明 |
 | --- | --- |
 | [`handoff`](handoff/) | 将当前对话压缩整理为交接文档，便于新会话继续推进 |
-| [`teach`](teach/) | 支持任务、学习资料、术语表与学习记录的多轮教学工作区 |
+| [`teach`](teach/) | 多轮教学工作区，含学习使命、精选资料、交互式 HTML 课程、速查参考与学习记录 |
 | [`writing-anti-patterns`](writing-anti-patterns/) | 识别并修正 AI 写作反模式，并按样本还原指定写作风格 |
