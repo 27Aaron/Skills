@@ -60,7 +60,7 @@
 
 | Skill | 上游源码 | 本地调整说明 |
 | --- | --- | --- |
-| [`handoff`](../skills/productivity/handoff/) | [`mattpocock` @ `bbadaa6`](https://github.com/mattpocock/skills/tree/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/productivity/handoff) | 会话交接规则：系统临时目录、推荐 skill 清单、脱敏处理与产物路径引用 |
+| [`handoff`](../skills/productivity/handoff/) | [`mattpocock` @ `6634aff`](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/productivity/handoff) | 会话交接规则：时间戳快照与过期提示、结构化分段（决策原因/死胡同、已验证与未验证分离、产物指针、推荐 skill）、`0600` 临时文件命名与路径覆盖、`[REDACTED]` 脱敏与可复制启动提示 |
 | [`teach`](../skills/productivity/teach/) | [`mattpocock` @ `bbadaa6`](https://github.com/mattpocock/skills/tree/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/productivity/teach) | 多轮会话教学，含任务目标、学习资源、学习记录与术语表模板 |
 
 ## 引用的外部规范与参考资料

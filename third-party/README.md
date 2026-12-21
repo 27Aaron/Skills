@@ -60,7 +60,7 @@ Primarily distilled from `olicesx/kixparadigm@aadd058`, supplemented with local-
 
 | Skill | Upstream | Adaptation |
 | --- | --- | --- |
-| [`handoff`](../skills/productivity/handoff/) | [`mattpocock` @ `bbadaa6`](https://github.com/mattpocock/skills/tree/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/productivity/handoff) | Session handoff rules: OS temp dir, suggested skills, redaction, artifact references |
+| [`handoff`](../skills/productivity/handoff/) | [`mattpocock` @ `6634aff`](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/productivity/handoff) | Session handoff rules: dated snapshot & staleness notice, structured sections (why/dead-ends, verified vs unverified, artifact pointers, suggested skills), `0600` temp-file naming/path override, `[REDACTED]` rules, and copy-pasteable starter prompt |
 | [`teach`](../skills/productivity/teach/) | [`mattpocock` @ `bbadaa6`](https://github.com/mattpocock/skills/tree/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/productivity/teach) | Multi-session teaching with mission, resource, learning-record, and glossary formats |
 
 ## Referenced Specifications & Guides
