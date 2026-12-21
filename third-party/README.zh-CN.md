@@ -28,7 +28,7 @@
 | [`prototype`](../skills/planning/prototype/) | [`mattpocock` @ `6634aff`](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/prototype) | 一次性逻辑与 UI 原型（`LOGIC.md`、`UI.md`）；归入 `planning/`，补充 `argument-hint`、反向触发边界、`file://` 安全与操作日志规则、保留查询参数与防快捷键冲突的 UI 切换器及 `prototype/<name>` 归档安全约束 |
 | [`to-spec`](../skills/planning/to-spec/) | [`mattpocock` @ `6634aff`](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/to-spec) | 归入 `planning/` 的对话转规格模板；补充 `argument-hint`、Fork/发布目标与标签安全检查、去凑字数的用户故事（及重构替代节）、精确约束保留与 `codebase-design` 接缝对齐 |
 | [`to-tickets`](../skills/planning/to-tickets/) | [`mattpocock` @ `6634aff`](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/to-tickets) | 归入 `planning/` 的纵向切片与 expand–contract 拆单；补充 `argument-hint`、单会话跳过与演示路径/可证伪验收标准检查、GitHub 原生子 Issue/阻塞命令与 Fork/标签安全检查 |
-| [`triage`](../skills/planning/triage/) | [`mattpocock` @ `bbadaa6`](https://github.com/mattpocock/skills/tree/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/triage) | 五角色 Issue/PR 分流状态机、声明核实、Agent 任务简报与 `.out-of-scope/` 知识库；内联了标签映射 |
+| [`triage`](../skills/planning/triage/) | [`mattpocock` @ `6634aff`](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/triage) | 归入 `planning/` 的五角色 Issue/PR 分流状态机、声明核实、Agent 简报与 `.out-of-scope/` 知识库；补充 `argument-hint`、Fork/标签/状态替换与关闭评论安全、全评论读取规则、`diagnose`/`review` 边界及一致的简报与 KB 模板 |
 
 ### 工程（Engineering）
 
