@@ -12,7 +12,7 @@ Object privileges decide which tables a role can access; RLS decides which rows.
 ## Policies
 
 - Once RLS is enabled with no applicable policy, everything is denied.
-- `USING` filters existing rows (`SELECT`, `UPDATE`, `DELETE`). `WITH CHECK` validates new rows (`INSERT`, `UPDATE`). An `UPDATE` also needs a `SELECT` policy.
+- `USING` filters existing rows (`SELECT`, `UPDATE`, `DELETE`). `WITH CHECK` validates new rows (`INSERT`, `UPDATE`). Any statement that reads columns — `UPDATE`, `DELETE` with `WHERE`/`RETURNING`, or `INSERT … ON CONFLICT DO UPDATE` / `RETURNING` — also needs a matching `SELECT` policy.
 - Permissive policies combine with OR, so adding a strict policy doesn't tighten an existing loose one. Restrictive policies combine with AND, and still need at least one permissive policy to allow access.
 - Review all existing policies on the table before adding new ones.
 
@@ -32,8 +32,8 @@ ALTER TABLE app.orders ENABLE ROW LEVEL SECURITY;
 
 CREATE POLICY orders_tenant ON app.orders
   FOR ALL TO app_user
-  USING (tenant_id = NULLIF(current_setting('app.tenant_id', true), '')::uuid)
-  WITH CHECK (tenant_id = NULLIF(current_setting('app.tenant_id', true), '')::uuid);
+  USING (tenant_id = (SELECT NULLIF(current_setting('app.tenant_id', true), '')::uuid))
+  WITH CHECK (tenant_id = (SELECT NULLIF(current_setting('app.tenant_id', true), '')::uuid));
 ```
 
 A missing context becomes `NULL`, which matches no rows. `WITH CHECK` blocks moving a row to another tenant.

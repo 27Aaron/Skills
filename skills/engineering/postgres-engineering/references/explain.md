@@ -17,7 +17,7 @@ ORDER BY created_at DESC, id DESC
 LIMIT 50;
 ```
 
-- In `psql`, test parameterized SQL with `PREPARE q(uuid, text) AS …; EXPLAIN ANALYZE EXECUTE q(…);`. A literal-value plan can differ from the generic plan the app actually uses.
+- In `psql`, test parameterized SQL with `PREPARE q(uuid, text) AS …; EXPLAIN ANALYZE EXECUTE q(…);`. Under the default `plan_cache_mode = auto`, the first 5 executions use custom plans; set `SET plan_cache_mode = force_generic_plan;` (PG 12+) to inspect the generic plan the app may switch to.
 - Wrap write statements in `BEGIN; … ROLLBACK;`, but remember that side effects such as sequences and external calls persist.
 
 ## What to read
@@ -33,7 +33,7 @@ Use `enable_seqscan = off` and similar settings only to diagnose, never as a fix
 
 ## Find what to optimize
 
-Rank queries in `pg_stat_statements` by `total_exec_time`, then `mean_exec_time` and `calls`. It needs `shared_preload_libraries` (requires a restart) plus `CREATE EXTENSION`; check before assuming it's available. It reports averages, not p95/p99; take percentiles from app tracing or logs.
+Rank queries in `pg_stat_statements` by `total_exec_time`, then `mean_exec_time`, `calls`, and I/O or spill counters (`shared_blks_read`, `temp_blks_written`). It needs `shared_preload_libraries` (requires a restart) plus `CREATE EXTENSION`; check before assuming it's available. It reports averages, not p95/p99; take percentiles from app tracing or logs.
 
 ## Measure
 

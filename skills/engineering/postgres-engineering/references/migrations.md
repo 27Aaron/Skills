@@ -21,7 +21,8 @@ First check table size, write load, the migration tool's transaction mode, and h
   SET lock_timeout = '5s';
   ```
   On timeout, find the blocker and retry with backoff; don't retry forever.
-- Adding a column with a constant default is metadata-only (PG 11+). A volatile default (`now()` is fine; `random()` and `gen_random_uuid()` aren't) or `ALTER COLUMN TYPE` rewrites the table.
+- Adding a column with a non-volatile default (`IMMUTABLE` or `STABLE`, e.g., constants or `now()`) is metadata-only (PG 11+) — note that a `STABLE` default like `now()` is evaluated once at `ALTER TABLE` time for all existing rows. Volatile defaults (`random()`, `gen_random_uuid()`) rewrite the table.
+- `ALTER COLUMN TYPE` rewrites the table when representation changes (`int → bigint`, `text → uuid`, `timestamp → timestamptz`), whereas binary-compatible widenings (`varchar(50) → varchar(200)`, `varchar(n) → text`, `numeric(10, 2) → numeric`) are metadata-only (still needing `ACCESS EXCLUSIVE` briefly).
 
 ## Indexes
 
@@ -47,7 +48,7 @@ ALTER TABLE app.orders ALTER COLUMN tenant_id SET NOT NULL;  -- PG 12+: no scan
 ALTER TABLE app.orders DROP CONSTRAINT orders_tenant_id_nn;
 ```
 
-Run each statement in its own transaction.
+Run each statement in its own transaction. On PG 18+, you can instead add the `NOT NULL` constraint directly as `NOT VALID` (`ALTER TABLE app.orders ADD CONSTRAINT orders_tenant_id_nn NOT NULL tenant_id NOT VALID;`) and then `VALIDATE CONSTRAINT` in a separate transaction.
 
 Unique constraints: first `CREATE UNIQUE INDEX CONCURRENTLY`, then `ALTER TABLE … ADD CONSTRAINT … UNIQUE USING INDEX …`. Partial and expression indexes can't be attached this way.
 
