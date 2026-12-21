@@ -22,9 +22,9 @@
 
 | Skill | 上游源码 | 本地调整说明 |
 | --- | --- | --- |
-| [`grill-me`](../skills/planning/grill-me/) | [`mattpocock` @ `bbadaa6`](https://github.com/mattpocock/skills/tree/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/productivity/grill-me) | 分轮决策树访谈；内联 `grilling` 方法替代上游转发器 |
-| [`grill-with-docs`](../skills/planning/grill-with-docs/) | [`mattpocock` @ `bbadaa6`](https://github.com/mattpocock/skills/tree/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/productivity/grill-with-docs) | 决策树访谈并同步维护 `GLOSSARY.md` 与 ADR；内联了 `grilling` 和 `domain-modeling` |
-| [`grilling`](../skills/planning/grilling/) | [`mattpocock` @ `6634aff`](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/productivity/grilling) | 通用的分轮决策树追问协议；归入 `planning/` 目录与 `grill-me` 并列 |
+| [`grill-me`](../skills/planning/grill-me/) | [`mattpocock` @ `6634aff`](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/productivity/grill-me) | 显式入口，委托至 `grilling`；补充 `argument-hint` |
+| [`grill-with-docs`](../skills/planning/grill-with-docs/) | [`mattpocock` @ `6634aff`](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/grill-with-docs) | 显式入口，委托至 `grilling` 与 `domain-modeling`；归入 `planning/` 目录并补充 `argument-hint` |
+| [`grilling`](../skills/planning/grilling/) | [`mattpocock` @ `6634aff`](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/productivity/grilling) | 归入 `planning/` 的通用分轮追问协议；补充问句与推荐一致约束、子代理降级、不可访谈分支转 `prototype` 与已定决策收口清单 |
 | [`prototype`](../skills/planning/prototype/) | [`mattpocock` @ `bbadaa6`](https://github.com/mattpocock/skills/tree/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/prototype) | 一次性逻辑与 UI 原型（`LOGIC.md`、`UI.md`） |
 | [`to-spec`](../skills/planning/to-spec/) | [`mattpocock` @ `bbadaa6`](https://github.com/mattpocock/skills/tree/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/to-spec) | 将对话整理为规格说明与用户故事模板；内联了 Issue Tracker 默认配置 |
 | [`to-tickets`](../skills/planning/to-tickets/) | [`mattpocock` @ `bbadaa6`](https://github.com/mattpocock/skills/tree/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/to-tickets) | 带阻塞依赖的纵向切片工单与 expand–contract 重构拆解；内联了 Issue Tracker 默认配置 |
