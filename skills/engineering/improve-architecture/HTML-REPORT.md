@@ -123,7 +123,7 @@ One larger card. Candidate name, one sentence on why, and an anchor link (`href=
 
 Plain English, concise, with architectural nouns and verbs drawn strictly from the `codebase-design` skill. Concision is not an excuse to drift.
 
-**Use exactly:** module, interface, implementation, depth, deep, shallow, seam, adapter, leverage, locality.
+**Use exactly:** module, interface, port, implementation, depth, deep, shallow, seam, adapter, leverage, locality.
 
 **Never substitute for those concepts:** component, service, unit (for `module`) · API, signature (for `interface`) · boundary (for `seam`). Only use *wrapper* or *layer* when specifically describing pass-through indirection being collapsed into a deeper `module` — never as a synonym for a real `module`.
 

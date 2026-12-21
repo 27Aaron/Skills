@@ -2,6 +2,7 @@
 name: diagnose
 description: Diagnosis loop for hard bugs, flaky failures, and performance regressions — reproduce, minimise, hypothesise, instrument, and verify the fix. Use when asked to diagnose/debug something broken, throwing, flaky, or slow whose cause isn't obvious. Not for trivial typos/type errors, code review (review), or PostgreSQL-only tuning (postgres-engineering).
 argument-hint: "[symptom, error, or perf issue]"
+disable-model-invocation: true
 metadata:
   author: Aaron
   version: "2.0.0"
@@ -11,7 +12,7 @@ metadata:
 
 An evidence-driven discipline for hard bugs. Run every phase unless a fast-path below applies — and state any skipped phase explicitly.
 
-When orienting to find the entry seam, read `GLOSSARY.md` and nearby ADRs if they exist.
+When orienting to find the entry seam, read `GLOSSARY.md` (or `GLOSSARY-MAP.md`) and nearby ADRs if they exist.
 
 ## Fast-paths
 

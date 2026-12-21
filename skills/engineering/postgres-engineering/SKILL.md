@@ -60,5 +60,5 @@ Read only what the task needs:
 ## Output
 
 - **Implementation**: what changed, why, and how it was verified. For migrations, add execution order, lock impact, and recovery steps.
-- **Review**: findings by impact, each with location, trigger, evidence, and minimal fix. Keep confirmed issues separate from hypotheses.
+- **Review**: findings by impact, each with location, trigger, evidence, and minimal fix (during a PR/diff review under `review`, report the defect and evidence only — omit fixes and corrected snippets). Keep confirmed issues separate from hypotheses.
 - Keep small fixes short; no rollback plan for tasks without a migration.

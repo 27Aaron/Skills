@@ -17,7 +17,7 @@ Follow user instructions and the project's existing API conventions first; the d
 - For a new endpoint, settle method, path, auth, input, and success and error responses first; then pagination, retries, etc.
 - Reuse the project's validators, serializers, and error middleware.
 - Ask only when the answer changes the contract or causes a breaking change; otherwise pick a sensible default and state it.
-- In reviews, report the location, trigger, impact, and minimal fix. Separate protocol bugs, compatibility risks, and style nits.
+- In standalone reviews, report location, trigger, impact, evidence, and minimal fix; during a PR/diff review under `review`, report the defect and evidence only (omit fixes and corrected snippets). Separate protocol bugs, compatibility risks, and style nits.
 
 ## Resources and paths
 

@@ -81,7 +81,7 @@ Depth concentrates *related* complexity; avoid these false-depth traps:
 
 Good interfaces make testing natural:
 
-1. **Accept real boundary dependencies, don't construct them inside.** (For remote owned services and true external services — see [DEEPENING.md](DEEPENING.md).)
+1. **Accept real cross-seam dependencies, don't construct them inside.** (For remote owned services and true external services — see [DEEPENING.md](DEEPENING.md).)
 
    ```typescript
    // Testable

@@ -14,7 +14,7 @@ Surface architectural friction and propose **deepening opportunities**: refactor
 
 This workflow is _informed_ by the project's domain model and built on a shared design vocabulary:
 
-- Load the `codebase-design` skill (via your Skill tool, or by reading `codebase-design/SKILL.md` and `codebase-design/DEEPENING.md`) for the architecture vocabulary (**module**, **interface**, **implementation**, **depth**, **deep**, **shallow**, **seam**, **adapter**, **leverage**, **locality**), dependency categories (`in-process`, `local-substitutable`, `ports & adapters`, `mock`), and principles (the deletion test, "the interface is the test surface", "one adapter = hypothetical seam, two = real"). Use these terms exactly in every suggestion, and don't drift into "component," "service," "API," or "boundary."
+- Load the `codebase-design` skill (via your Skill tool, or by reading `codebase-design/SKILL.md` and `codebase-design/DEEPENING.md`) for the architecture vocabulary (**module**, **interface**, **port**, **implementation**, **depth**, **deep**, **shallow**, **seam**, **adapter**, **leverage**, **locality**), dependency categories (`in-process`, `local-substitutable`, `ports & adapters`, `mock`), and principles (the deletion test, "the interface is the test surface", "one adapter = hypothetical seam, two = real"). Use these terms exactly in every suggestion, and don't drift into "component," "service," "API," or "boundary."
 - The domain language in `GLOSSARY.md` (or contexts listed in `GLOSSARY-MAP.md`) gives names to good seams; ADRs in `docs/adr/` (or the repo's existing ADR directory) record decisions this workflow should not re-litigate.
 
 ## Process
