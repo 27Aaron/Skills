@@ -1,5 +1,7 @@
 # Third-Party Attribution
 
+English · [简体中文](README.zh-CN.md)
+
 Skills in this repository that adapt or incorporate material from upstream projects. All source and license links are pinned to the exact commit adapted.
 
 ## Adapted Skills

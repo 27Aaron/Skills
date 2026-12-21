@@ -35,4 +35,4 @@ npx skills add 27Aaron/Skills
 
 ## 致谢与协议
 
-原创 skill 与本地修改采用 [MIT 协议](LICENSE)。改编自上游项目的 skill 及引用资料均在 [third-party/README.md](third-party/README.md) 中标注了精确的 commit 与许可证链接。
+原创 skill 与本地修改采用 [MIT 协议](LICENSE)。改编自上游项目的 skill 及引用资料均在 [third-party/README.zh-CN.md](third-party/README.zh-CN.md) 中标注了精确的 commit 与许可证链接。
