@@ -7,7 +7,7 @@ Design indexes from real queries, parameters, and plans, not from column names.
 | Type | Good for | Notes |
 | --- | --- | --- |
 | B-tree | Equality, ranges, `IS NULL`, `ORDER BY` | Default; every index adds write and storage cost |
-| GIN | Arrays, `jsonb` containment, full-text, `pg_trgm` | Larger and slower to update; check the operator class |
+| GIN | Arrays, `jsonb` containment, full-text, `pg_trgm` | Larger and slower to update; pick the operator class (`jsonb_path_ops` is smaller/faster for `@>` only; default `jsonb_ops` also supports `?`, `?|`, `?&`) |
 | BRIN | Huge tables whose values correlate with physical order (append-only time series) | Tiny, but useless if the correlation breaks |
 | GiST / SP-GiST | Geometry, ranges, nearest-neighbor, exclusion constraints | Capability depends on the operator class |
 
@@ -16,6 +16,8 @@ Design indexes from real queries, parameters, and plans, not from column names.
 - Order columns as: equality columns first (often `tenant_id`), then the range or sort column, then a unique tiebreaker.
 - Match `ORDER BY` direction so the index can return rows already sorted with `LIMIT`.
 - Check for existing indexes the new one makes redundant, or that already cover the query.
+- **HOT updates**: indexing a frequently updated column (`updated_at`, `status`, `last_seen_at`) disables Heap-Only Tuple updates, increasing table bloat, index write amplification, and vacuum load.
+- **Pattern matching**: prefix `LIKE 'foo%'` under non-C collations needs `text_pattern_ops`; substring `LIKE '%foo%'` / `ILIKE` needs a `pg_trgm` GIN or GiST index.
 
 ```sql
 CREATE INDEX orders_pending_created_idx
@@ -49,6 +51,6 @@ LIMIT $4;
 
 Mixed sort directions need an expanded `OR` condition instead of a row comparison. Keyset gives no snapshot consistency and no random page access.
 
-## Unused indexes
+## Unused and bloated indexes
 
-`idx_scan = 0` in `pg_stat_user_indexes` covers only this instance and the time since stats were reset. Before dropping an index, check replicas, periodic jobs, and whether it enforces uniqueness.
+`idx_scan = 0` in `pg_stat_user_indexes` covers only this instance and the time since stats were reset. Before dropping an index, check replicas, periodic jobs, and whether it enforces uniqueness. To reclaim bloat from a live index without blocking writes, use `REINDEX INDEX CONCURRENTLY` (PG 12+).

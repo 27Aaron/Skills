@@ -4,7 +4,8 @@
 
 - Keep transactions short. Never hold one open across network calls or user input.
 - Lock rows in a consistent order to avoid deadlocks.
-- Choose the isolation level for the invariant. Under `READ COMMITTED`, each statement sees a new snapshot.
+- Choose the isolation level for the invariant: `READ COMMITTED` takes a fresh snapshot per statement; `REPEATABLE READ` (snapshot isolation) prevents non-repeatable reads and lost updates (failing with `40001`) but still allows cross-row write skew; `SERIALIZABLE` (SSI) prevents write skew and requires `40001` retries.
+- Prefer `FOR NO KEY UPDATE` over `FOR UPDATE` when locking rows without changing primary/unique keys, so concurrent child-table FK inserts/updates (`FOR KEY SHARE`) aren't blocked.
 - **Optimistic locking**: `UPDATE … SET version = version + 1 WHERE id = $1 AND version = $2`. If 0 rows are updated, tell apart not found, forbidden, and stale version.
 - **Single-row invariants**: use a conditional atomic update, e.g. `UPDATE stock SET qty = qty - $2 WHERE id = $1 AND qty >= $2`.
 - **Insert-or-update**: use `INSERT … ON CONFLICT` backed by a unique index, never select-then-insert.
@@ -46,7 +47,7 @@ RETURNING j.*;
 ```
 
 - Commit the claim, then do the work outside that transaction.
-- Back it with an index on `(status, run_at, id)`.
+- Back it with a partial index on `(run_at, id) WHERE status = 'pending'` so completed rows don't bloat the queue index.
 - `SKIP LOCKED` is not strict FIFO and not exactly-once. For lease expiry, match `lease_token` on heartbeat and completion, so a stale worker can't overwrite a newer claim.
 - Make external effects idempotent, and cap retries with a dead-letter state.
 
