@@ -2,6 +2,7 @@
 name: review
 description: Review a diff or pull request — check out the revision, run the repo's own checks, and report only findings whose mechanism, contract, and impact are all confirmed. Use when asked to review code, a PR, or a diff. Not for writing the PR text (pull-request), commit messages (git-commit), bug diagnosis (diagnose), or applying the fixes.
 argument-hint: "[PR number, URL, or base ref like main / HEAD~5]"
+disable-model-invocation: true
 metadata:
   author: Aaron
   version: "2.1.0"
@@ -11,7 +12,7 @@ metadata:
 
 Review the change. Don't edit the code, don't merge, and don't commit a write-up unless asked. "Review this" is not permission to comment, approve, or push. The published review states the technical problem only — not how you reviewed it.
 
-Formatting and publishing rules are mechanical — follow them literally. Lenses and blind spots are search directions, not checklists — reason from the code.
+Formatting and publishing rules are mechanical — follow them literally. Lenses and blind spots are search directions, not checklists — reason from the code. Domain skills (such as `postgres-engineering` or `rest-api-design`) may supply contract and domain lenses during a review, while this skill governs evidence gating, defect-only reporting, and publishing.
 
 ## References
 

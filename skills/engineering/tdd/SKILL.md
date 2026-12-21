@@ -26,7 +26,7 @@ A **seam** is the public boundary where you observe behavior without reaching in
 
 - **New features or multi-slice work:** before writing any test, list the proposed seams — each with a one-line note on what it catches and what it misses — and confirm them with the user. Focus testing effort on critical paths and complex logic rather than every edge case.
 - **Focused bug fixes:** prefer the narrowest existing unit, component, or integration test seam already used for that code path. Only stop to confirm when the right seam is unclear, expensive, or requires introducing a new boundary.
-- **Interface shape in question?** Consult the `codebase-design` skill (via your Skill tool, or by reading `codebase-design/SKILL.md` and `codebase-design/DEEPENING.md`) for the shared vocabulary (**module**, **interface**, **depth**, **seam**, **adapter**, **leverage**, **locality**) and dependency categories. Treat it as a reference, not a separate session.
+- **Interface shape in question?** Consult the `codebase-design` skill (via your Skill tool, or by reading `codebase-design/SKILL.md` and `codebase-design/DEEPENING.md`) for the shared vocabulary (**module**, **interface**, **port**, **depth**, **seam**, **adapter**, **leverage**, **locality**) and dependency categories. Treat it as a reference, not a separate session.
 
 ## The loop
 
@@ -37,7 +37,7 @@ Work in **vertical slices** — one seam, one test, one minimal implementation, 
 3. **Run it and verify the red.** Confirm the test fails **for the intended reason**. If it passes immediately, or fails for an unrelated setup, import, or syntax error, fix the test or reproduction before editing production code.
 4. **Write the minimal code to go green.** Only enough production code to pass this test while preserving nearby contracts. Do not anticipate future slices or add speculative features.
 5. **Re-run to confirm green** (the new test plus relevant nearby tests).
-6. **Refactor only on green.** Keep cleanup inside a slice minimal and behavior-preserving, re-running tests to stay green. Larger structural refactors belong to dedicated design or review passes (see `improve-architecture` and `review`), not mixed into a red step.
+6. **Refactor only on green.** Keep cleanup inside a slice minimal and behavior-preserving, re-running tests to stay green. Larger structural refactors belong to a dedicated refactoring pass (use `improve-architecture` or `codebase-design` to design it, then `review` to verify the diff), not mixed into a red step.
 
 ## When a failing test is impractical
 
