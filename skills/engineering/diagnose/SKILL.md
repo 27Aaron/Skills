@@ -26,7 +26,7 @@ Skip intermediate phases only when one of these holds (still complete Phase 1, P
 
 This skill has you run commands, capture artifacts, and report outputs.
 
-- **Redact every secret and PII first**: replace credentials, tokens, cookies, and personal data with `<REDACTED>` before showing output **or saving captured traces to disk**.
+- **Redact every secret and PII first**: replace credentials, tokens, cookies, and personal data with `[REDACTED]` before showing output **or saving captured traces to disk**.
 - Build loops against env vars so secrets stay in the environment rather than in scripts or transcripts. From captured artifacts, quote only the signal-carrying lines (drop auth headers).
 - Write throwaway harnesses, captured traces, and customized HITL scripts to the OS temp directory (`$TMPDIR`, fallback `/tmp`; `%TEMP%` on Windows) — keep temporary debug artifacts out of the repo.
 - If redacted output is not enough to diagnose the bug, say so and ask the user.

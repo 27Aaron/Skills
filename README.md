@@ -27,7 +27,7 @@ Or clone the repository and symlink individual skill folders into `~/.agents/ski
 | Category | Focus |
 | --- | --- |
 | [`skills/planning/`](skills/planning/) | Design interviews, prototypes, specs, vertical-slice tickets, issue triage |
-| [`skills/engineering/`](skills/engineering/) | Debugging, architecture, PostgreSQL, REST APIs, code review, TDD |
+| [`skills/engineering/`](skills/engineering/) | Debugging, architecture, domain modeling, PostgreSQL, REST APIs, code review, TDD |
 | [`skills/release/`](skills/release/) | Conventional Commits, pull requests, Keep a Changelog, SemVer |
 | [`skills/productivity/`](skills/productivity/) | Session handoffs, multi-session teaching, writing quality |
 
