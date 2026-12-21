@@ -1,5 +1,5 @@
 ---
-name: improve-codebase-architecture
+name: improve-architecture
 description: Scan a codebase for shallow-module deepening opportunities, render a visual HTML report, and grill through the chosen option to design a deeper interface. Use when explicitly auditing or refactoring module architecture. Not for PR/diff review (review), bug diagnosis (diagnose), or direct code edits without grilling first.
 argument-hint: "[module, subsystem, or pain point]"
 disable-model-invocation: true
@@ -8,7 +8,7 @@ metadata:
   version: "2.0.0"
 ---
 
-# Improve Codebase Architecture
+# Improve Architecture
 
 Surface architectural friction and propose **deepening opportunities**: refactors that turn shallow modules into deep ones. The aim is testability, leverage for callers, locality for maintainers, and AI-navigability.
 
