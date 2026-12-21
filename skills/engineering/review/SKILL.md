@@ -1,10 +1,10 @@
 ---
 name: review
 description: Review a diff or pull request — check out the revision, run the repo's own checks, and report only findings whose mechanism, contract, and impact are all confirmed. Use when asked to review code, a PR, or a diff. Not for writing the PR text (pull-request), commit messages (git-commit), bug diagnosis (diagnose), or applying the fixes.
-argument-hint: "[PR number, URL, or local diff]"
+argument-hint: "[PR number, URL, or base ref like main / HEAD~5]"
 metadata:
   author: Aaron
-  version: "2.0.0"
+  version: "2.1.0"
 ---
 
 # Review
@@ -24,10 +24,12 @@ Formatting and publishing rules are mechanical — follow them literally. Lenses
 ## Target
 
 - A number reviews that PR. A URL yields owner, repo, and number. Neither, and the repo has a GitHub remote: list open PRs and ask which one.
-- No PR, just a local change: review that revision. Skip the GitHub steps.
+- Local branch or WIP change ("review since `<ref>`", branch, tag, SHA, `main`, `HEAD~5`): verify `git rev-parse <ref>` resolves and the change set is non-empty first. The change set is `git diff --merge-base <ref>`, untracked files (`git ls-files --others --exclude-standard`), and commits (`git log <ref>..HEAD --oneline`). Skip the GitHub steps.
 - Reviewing needs git. Publishing needs `gh` authenticated, or a GitHub write tool. If they asked to publish and neither works, say so and still deliver the review.
 
 For a PR, read `gh pr view <N> --json number,title,author,baseRefName,headRefName,additions,deletions,changedFiles,body,labels`, the file list, and the diff. Don't write that draft into the repo unless asked.
+
+**Spec and standards sources:** locate the originating spec in order — (1) issue references in commit messages or PR body (`#123`, `Closes #45`, `!67`), (2) a spec path passed by the user, (3) a matching file under `docs/`, `specs/`, or `.scratch/`. If none exists, note "no spec available" rather than inventing requirements. For coding standards, check documented repo rules (`CODING_STANDARDS.md`, `CONTRIBUTING.md`, `AGENTS.md`, linter configs) alongside the target file's own baseline.
 
 ## Revision
 
@@ -74,7 +76,9 @@ A framework is a tool, not the goal. It can remove accidental complexity; it can
 
 Follow the module's existing structure, or leave a trace: an ADR, a code comment, the PR body, or a linked design doc — any one. No trace is minor. No trace plus demonstrable harm is major. "Low inherent complexity" or "wrong scale" with no evidence stays minor or a question. Attach the structure at `file:line` and what the trace search found.
 
-Style disagreements (names, patterns) are minor or nit unless they break a documented project convention. Don't grade style from a generic best practice.
+When an originating spec exists, check three things and quote the spec line for each: (a) missing or partial requirements, (b) unrequested behavior (`scope_drift`), and (c) implemented behavior that deviates from what the spec states.
+
+Style disagreements (names, patterns) are minor or nit unless they break a documented project convention. Don't grade style from a generic best practice, and skip anything automated linters, formatters, or typecheckers already enforce. Documented repo standards always override generic smell heuristics.
 
 A local tool, prototype, or personal script does not owe production retries, idempotency, or fault tolerance. Read the project's own quality bar before calling missing defense a defect. Don't treat extra defense as rigor either.
 
