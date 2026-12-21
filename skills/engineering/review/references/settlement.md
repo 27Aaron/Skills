@@ -1,6 +1,6 @@
 # Settlement
 
-Freeze, handoffs, and how a conclusion settles. Read when the artifact must be frozen mechanically, when the separate pass runs, or when a claim needs an independent look.
+Freeze, handoffs, evidence tiers, and how a conclusion settles. Read when the artifact must be frozen mechanically, when the separate pass runs, or when a claim needs an independent look.
 
 ## Freeze block
 
@@ -17,11 +17,27 @@ artifact_revision: <commit SHA, or a hash of the diff>
 - **final** — bound to the frozen revision. An edit to the artifact invalidates even an old review or gate; re-judge against the new revision.
 - **verification** — checking that a claim about the frozen revision holds.
 
-The whole observation tree — you, plus any second look you spawn — inherits one epoch. Reopen only for a new valid rebuttal, a new risk dimension, or a change to the artifact. Observers stay read-only on the artifact but may write temporary reproducers outside it.
+The whole observation tree — you, plus any second look you spawn — inherits one epoch. Reopen only for a new valid rebuttal, a new risk dimension, or a change to the artifact. Observers stay read-only on the artifact (never read transcript files, never edit or publish) and may write temporary reproducers outside it. Never mix `perspective-discovery` and `claim-verification` inputs or outputs in one observer.
+
+## Evidential support tiers
+
+Classify the backing of every central review claim honestly before settling:
+
+| Tier | Meaning |
+| --- | --- |
+| `replayable_validated` | A deterministic, re-runnable out-of-band check exercised the change and passed **after** the last edit |
+| `partially_validated` | Some evidence exists, but it doesn't cover the central claim, misses a production-default config axis, or predates the last edit |
+| `claimed_only` | An author or model asserts verification with no replayable out-of-band artifact behind it |
+| `no_evidence` | Nothing was executed against the change |
+
+Also check two settlement failure modes before finalizing:
+
+- **`scope_drift`**: changes go beyond the stated goal or agreed contract without trace.
+- **`claim_overreach`**: the verdict or severity is stated more strongly than the evidence supports.
 
 ## Discovery handoff
 
-For the separate simplicity / language-semantics pass. It gets range and entry, never your conclusions:
+For the separate simplicity / language-semantics pass. Freeze your own `owner_candidate_ids` before dispatching so independent findings stay distinguishable. The observer gets range and entry, never your conclusions:
 
 ```text
 [SCOPE]
@@ -40,7 +56,7 @@ are search lenses; deviation from one is not itself a finding.
 [EVIDENCE-SURFACE]
 Independently read the diff, full implementations, callers and callees,
 related tests, and project contracts. Do not read the review draft, prior
-comments, the known list, other observers, or the parent's reasoning.
+comments, the known list, transcript files, other observers, or the parent's reasoning.
 
 [ENTRY-POINT]
 Start from changed_paths_or_symbols; extend to the direct dependency
@@ -72,14 +88,15 @@ For verifying a specific claim, or covering a gap that would change the conclusi
 ```text
 Goal and contract: <the user's goal, the applicable constraints, and where
   they come from; old findings do not exhaust acceptance>
+review_mode: claim-verification
 review_stage: verification
 review_policy: read-only
 artifact_root: <absolute path>
 artifact_revision: <SHA or diff hash>
 Perspective or claim: <the exact claim, or the uncovered semantic direction>
 Materials and entry: <the change, related full implementations, callers>
-Constraints: do not edit the artifact; do not publish; read facts
-  independently; do not read other observers' arguments
+Constraints: do not edit the artifact; do not publish; do not read transcript
+  files or other observers' arguments; read facts independently
 Return: per claim, mechanism / contract / impact with status and evidence,
   plus any unknown that affects the current conclusion
 ```
@@ -97,8 +114,10 @@ claims:
 
 ## Settling
 
-- Within a layer only; no cross-layer voting. A rebuttal from the code or the docs is not outvoted by numbers.
-- Headcount is not verification. Same-family agreement adds no independence; a cross-family read counts only when the request actually routed to another family, not because a tool was named that way.
-- An unknown that touches what this change promises: get the evidence or narrow the claim. Don't ship a major while a layer is disputed or unknown.
-- Approve on a reason this revision meets the goal and the constraints — not on closed old findings, green tests, or a finished agent. The must-fix items in the body match the verdict line.
-- The revision or the contract changes mid-review: re-check only what that change invalidates. An author update makes old comments clues — compare the delta, re-judge the new behavior, dependencies, and public interface against the original constraints; a full-repo re-review is not owed.
+- **Out-of-band signal required.** Another model reading the same transcript and agreeing is an in-band judge, not verification. Every load-bearing conclusion must cite a signal outside the transcript (command and exit code, emitted bytes, compiler/test run, spec/source line) that is strictly newer than the artifact's last edit.
+- **Within a layer only; no cross-layer voting.** A rebuttal from the code or the docs is not outvoted by numbers.
+- **Headcount is not verification.** Same-family agreement adds no independence; a cross-family read counts only when the request actually routed to another family, not because a tool was named that way.
+- **Narrow or prove unknowns.** An unknown that touches what this change promises: get the evidence or narrow the claim. Don't ship a major while any layer is disputed or unknown.
+- **Evidence-backed approval.** Approve on a reason this revision meets the goal and the constraints — not on closed old findings, green tests alone, or a finished agent. The must-fix items in the body match the verdict line.
+- **Incremental re-review.** When the revision or contract changes mid-review, re-check only what that change invalidates. An author update makes old comments clues — compare the delta, re-judge the new behavior, dependencies, and public interface against the original constraints; a full-repo re-review is not owed.
+- **Residual uncertainty.** When stopping with real uncertainty left (e.g. an uncovered production-default config axis or skipped CI step), leave one honest line in the user briefing: `"Fails if <X> holds; <Y> was not verified."`
