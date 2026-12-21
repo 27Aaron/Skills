@@ -31,47 +31,16 @@ npx skills add 27Aaron/Skills
 
 Or clone the repository and symlink individual skill folders into `~/.agents/skills/`.
 
-## Skills
+## Categories
 
-### Engineering
-
-[`skills/engineering/`](skills/engineering/)
-
-| Skill | Description |
+| Category | Focus |
 | --- | --- |
-| [`diagnosing-bugs`](skills/engineering/diagnosing-bugs/) | Reproduce, minimise, hypothesise, instrument, and fix hard bugs or performance regressions |
-| [`improve-codebase-architecture`](skills/engineering/improve-codebase-architecture/) | Scan for shallow-module refactors, output an HTML report, and grill through the chosen option |
-| [`postgres-engineering`](skills/engineering/postgres-engineering/) | PostgreSQL schemas, SQL, indexes, migrations, RLS, transactions, and query/lock/vacuum diagnosis |
-| [`prototype`](skills/engineering/prototype/) | Build throwaway logic or UI prototypes to answer a design question |
-| [`rest-api-design`](skills/engineering/rest-api-design/) | REST API contracts: resources, HTTP semantics, errors, pagination, auth, idempotency, rate limits, versioning |
-| [`review`](skills/engineering/review/) | Evidence-gated code, diff, and pull request review |
-| [`tdd`](skills/engineering/tdd/) | Red-green-refactor test-driven development, test seams, anti-patterns, and mocking |
-| [`to-spec`](skills/engineering/to-spec/) | Synthesize the current conversation into a spec on the issue tracker |
-| [`to-tickets`](skills/engineering/to-tickets/) | Break a plan or spec into vertical-slice tickets with blocking dependencies |
-| [`triage`](skills/engineering/triage/) | Move issues and external PRs through triage roles and write agent-ready briefs |
+| [`skills/planning/`](skills/planning/) | Design interviews, prototypes, specs, vertical-slice tickets, issue triage |
+| [`skills/engineering/`](skills/engineering/) | Debugging, architecture, PostgreSQL, REST APIs, code review, TDD |
+| [`skills/release/`](skills/release/) | Conventional Commits, pull requests, Keep a Changelog, SemVer |
+| [`skills/productivity/`](skills/productivity/) | Session handoffs, multi-session teaching, writing quality |
 
-### Productivity
-
-[`skills/productivity/`](skills/productivity/)
-
-| Skill | Description |
-| --- | --- |
-| [`grill-me`](skills/productivity/grill-me/) | Frontier-round design-tree interview to sharpen a plan or design |
-| [`grill-with-docs`](skills/productivity/grill-with-docs/) | Design-tree interview that updates `GLOSSARY.md` and ADRs inline |
-| [`handoff`](skills/productivity/handoff/) | Compact a conversation into a handoff document for the next session |
-| [`teach`](skills/productivity/teach/) | Multi-session teaching workspace with missions, resources, glossary, and learning records |
-| [`writing-anti-patterns`](skills/productivity/writing-anti-patterns/) | Catch AI-writing anti-patterns and match a writer's voice from samples |
-
-### Release
-
-[`skills/release/`](skills/release/)
-
-| Skill | Description |
-| --- | --- |
-| [`changelog`](skills/release/changelog/) | Maintain and cut releases in `CHANGELOG.md` following Keep a Changelog |
-| [`git-commit`](skills/release/git-commit/) | Write, review, and fix Conventional Commits messages |
-| [`pull-request`](skills/release/pull-request/) | Write, review, create, update, and merge GitHub pull requests |
-| [`semver`](skills/release/semver/) | Decide version bumps, pre-releases, precedence, and deprecation per SemVer 2.0.0 |
+Each category folder contains a `README.md` indexing its skills.
 
 ## Attribution & License
 
