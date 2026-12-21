@@ -1,5 +1,7 @@
 # Planning Skills
 
+English · [简体中文](README.zh-CN.md)
+
 Skills for sharpening designs, testing ideas with throwaway prototypes, writing specs and tickets, and triaging issues.
 
 | Skill | Description |

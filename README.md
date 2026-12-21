@@ -6,6 +6,8 @@
 
 <p align="center">Reusable <code>SKILL.md</code> workflows for coding agents.</p>
 
+<p align="center"><strong>English</strong> · <a href="README.zh-CN.md">简体中文</a></p>
+
 <p align="center">
   <a href="https://agentskills.io">
     <picture>

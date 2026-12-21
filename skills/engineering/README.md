@@ -1,5 +1,7 @@
 # Engineering Skills
 
+English · [简体中文](README.zh-CN.md)
+
 Skills for debugging, architecture refactors, database and API design, code review, and test-driven development.
 
 | Skill | Description |

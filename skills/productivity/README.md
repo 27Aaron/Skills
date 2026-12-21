@@ -1,5 +1,7 @@
 # Productivity Skills
 
+English · [简体中文](README.zh-CN.md)
+
 Skills for session continuity, multi-session teaching, and prose quality.
 
 | Skill | Description |
