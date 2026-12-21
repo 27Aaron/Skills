@@ -1,6 +1,6 @@
 # Out-of-Scope Knowledge Base
 
-The `.out-of-scope/` directory in a repo stores persistent records of rejected feature requests. It serves two purposes:
+The `.out-of-scope/` directory in a repo stores persistent records of rejected feature requests (follow an existing non-goals or out-of-scope doc path if the repo already maintains one; default to `.out-of-scope/` otherwise). It serves two purposes:
 
 1. **Institutional memory**: why a feature was rejected, so the reasoning isn't lost when the issue is closed
 2. **Deduplication**: when a new issue comes in that matches a prior rejection, the skill can surface the previous decision instead of re-litigating it
@@ -50,7 +50,7 @@ interface ThemeConfig {
 
 - #42: "Add dark mode support"
 - #87: "Night theme for accessibility"
-- #134: "Dark theme option"
+- #134 (PR): "Add dark theme option"
 ```
 
 ### Naming the file
@@ -91,10 +91,9 @@ The flow:
 
 1. Maintainer decides a feature request is out of scope
 2. Check if a matching `.out-of-scope/` file already exists
-3. If yes: append the new issue to the "Prior requests" list
-4. If no: create a new file with the concept name, decision, reason, and first prior request
-5. Post a comment on the issue explaining the decision and mentioning the `.out-of-scope/` file
-6. Close the issue with the `wontfix` label
+3. Confirm with the maintainer before creating or editing the file: if yes, append the new issue/PR to `## Prior requests`; if no, create a new file with the concept heading, summary statement, rationale, and first prior request
+4. Post a closing comment (starting with the AI triage disclaimer) that states the rationale directly so the reporter gets a self-contained answer — only include a clickable URL to the `.out-of-scope/` file once it is committed and pushed to the default branch (otherwise mention the path plainly)
+5. Apply `wontfix` (removing any prior state label) and close the issue/PR
 
 ## Updating or removing out-of-scope files
 
