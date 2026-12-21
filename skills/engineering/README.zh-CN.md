@@ -6,7 +6,7 @@
 
 | Skill | 说明 |
 | --- | --- |
-| [`diagnosing-bugs`](diagnosing-bugs/) | 按复现、最小化、假设、插桩、修复闭环排查疑难 Bug 与性能回退 |
+| [`diagnose`](diagnose/) | 按复现、最小化、假设、插桩、修复验证闭环排查疑难 Bug、偶发故障与性能回退 |
 | [`improve-codebase-architecture`](improve-codebase-architecture/) | 扫描浅层模块重构机会、输出可视化 HTML 报告，并针对所选方案深入追问 |
 | [`postgres-engineering`](postgres-engineering/) | PostgreSQL 表结构、SQL、索引、迁移、RLS、事务设计，以及慢查询、锁等待与 vacuum 诊断 |
 | [`rest-api-design`](rest-api-design/) | REST API 契约设计：资源、HTTP 语义、错误格式、分页、鉴权、幂等、限流与版本控制 |
