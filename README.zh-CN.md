@@ -9,20 +9,9 @@
 <p align="center"><a href="README.md">English</a> · <strong>简体中文</strong></p>
 
 <p align="center">
-  <a href="https://agentskills.io">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/format-SKILL.md-F29A94?style=for-the-badge&logo=markdown&logoColor=7FB8DF&labelColor=1B1B1D" />
-      <source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/format-SKILL.md-CE514F?style=for-the-badge&logo=markdown&logoColor=3D7AA3&labelColor=F7F2EE" />
-      <img alt="SKILL.md format" src="https://img.shields.io/badge/format-SKILL.md-F29A94?style=for-the-badge&logo=markdown&logoColor=7FB8DF&labelColor=1B1B1D" />
-    </picture>
-  </a>
-  <a href="LICENSE">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/license-MIT-F29A94?style=for-the-badge&logo=opensourceinitiative&logoColor=C2A2E8&labelColor=1B1B1D" />
-      <source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/license-MIT-CE514F?style=for-the-badge&logo=opensourceinitiative&logoColor=7D5EA0&labelColor=F7F2EE" />
-      <img alt="MIT License" src="https://img.shields.io/badge/license-MIT-F29A94?style=for-the-badge&logo=opensourceinitiative&logoColor=C2A2E8&labelColor=1B1B1D" />
-    </picture>
-  </a>
+  <a href="https://agentskills.io"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/format-SKILL.md-F29A94?style=for-the-badge&logo=markdown&logoColor=7FB8DF&labelColor=1B1B1D" /><source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/format-SKILL.md-CE514F?style=for-the-badge&logo=markdown&logoColor=3D7AA3&labelColor=F7F2EE" /><img alt="SKILL.md format" src="https://img.shields.io/badge/format-SKILL.md-F29A94?style=for-the-badge&logo=markdown&logoColor=7FB8DF&labelColor=1B1B1D" /></picture></a>
+  <a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/license-MIT-F29A94?style=for-the-badge&logo=opensourceinitiative&logoColor=C2A2E8&labelColor=1B1B1D" /><source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/license-MIT-CE514F?style=for-the-badge&logo=opensourceinitiative&logoColor=7D5EA0&labelColor=F7F2EE" /><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-F29A94?style=for-the-badge&logo=opensourceinitiative&logoColor=C2A2E8&labelColor=1B1B1D" /></picture></a>
+  <a href="https://github.com/27Aaron/Skills/commits/main"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/commit-activity/y/27Aaron/Skills?style=for-the-badge&logo=upptime&color=F29A94&logoColor=7FB8DF&labelColor=1B1B1D" /><source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/github/commit-activity/y/27Aaron/Skills?style=for-the-badge&logo=upptime&color=CE514F&logoColor=3D7AA3&labelColor=F7F2EE" /><img alt="Commit activity" src="https://img.shields.io/github/commit-activity/y/27Aaron/Skills?style=for-the-badge&logo=upptime&color=F29A94&logoColor=7FB8DF&labelColor=1B1B1D" /></picture></a>
 </p>
 
 ## 安装
